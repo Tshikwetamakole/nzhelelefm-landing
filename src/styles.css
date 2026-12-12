@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17221b;
+  background: #f7f7f1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: #122018;
+  background: #b5e39e;
+}
+
+:focus-visible {
+  outline: 3px solid #67b94c;
+  outline-offset: 3px;
+}
+
+.section-shell {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: 5.5rem;
+}
+
+.eyebrow {
+  color: #347f37;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.section-title {
+  margin-top: 0.75rem;
+  color: #17221b;
+  font-family: Manrope, Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.nav-link {
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.75rem;
+  color: rgb(255 255 255 / 78%);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.nav-link:hover {
+  color: white;
+  background: rgb(255 255 255 / 9%);
+}
+
+.focus-ring {
+  outline-offset: 3px;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border-radius: 0.95rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 750;
+  transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.button-primary {
+  color: #122018;
+  background: #9cda7d;
+}
+
+.button-primary:hover {
+  transform: translateY(-2px);
+  background: #b3e699;
+}
+
+.button-secondary {
+  border: 1px solid rgb(255 255 255 / 25%);
+  color: white;
+  background: rgb(255 255 255 / 5%);
+}
+
+.button-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgb(255 255 255 / 50%);
+  background: rgb(255 255 255 / 11%);
+}
+
+.content-card {
+  overflow: hidden;
+  border: 1px solid rgb(18 32 24 / 8%);
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 0 12px 32px rgb(18 32 24 / 5%);
+}
+
+.content-card-image,
+.content-card-art {
+  width: 100%;
+  height: 12rem;
+  object-fit: cover;
+}
+
+.content-card-art {
+  display: grid;
+  place-items: center;
+  color: #347f37;
+  background: linear-gradient(135deg, #eef2eb, #dcebd6);
+}
+
+.live-player-frame {
+  display: block;
+  width: 100%;
+  min-height: 14rem;
+  aspect-ratio: 575 / 250;
+  border: 0;
+  border-radius: 1rem;
+  background: #eef2eb;
+}
+
+.footer-link {
+  border-radius: 0.3rem;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.footer-link:hover {
+  color: white;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-150%);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: white;
+  background: #122018;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.hero-glow {
+  position: absolute;
+  top: -14rem;
+  right: -12rem;
+  width: 38rem;
+  height: 38rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgb(57 140 61 / 23%), transparent 68%);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .section-shell {
+    width: min(100% - 2rem, 80rem);
+  }
+
+  .section-padding {
+    padding-block: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
