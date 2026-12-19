@@ -1,4 +1,4 @@
-import { Menu, Radio, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { navigationItems } from '../data/navigation';
 import { station } from '../data/station';
@@ -30,9 +30,11 @@ export function Header() {
           className="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-bright"
           aria-label={`${station.name} home`}
         >
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-leaf-bright text-forest">
-            <Radio size={23} strokeWidth={2.2} aria-hidden="true" />
-          </span>
+          <img
+            src={station.logoPath}
+            alt=""
+            className="h-12 w-[5.5rem] shrink-0 object-contain"
+          />
           <span className="min-w-0">
             <span className="block truncate font-display text-sm font-bold sm:text-base">Nzhelele FM</span>
             <span className="block text-xs text-white/65">{station.frequency}</span>

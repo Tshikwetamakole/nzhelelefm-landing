@@ -1,4 +1,4 @@
-import { ArrowUp, Facebook, Mail, MapPin, Phone, Radio } from 'lucide-react';
+import { ArrowUp, Facebook, Mail, MapPin, Phone } from 'lucide-react';
 import { navigationItems } from '../data/navigation';
 import { station } from '../data/station';
 
@@ -12,9 +12,11 @@ export function Footer() {
             className="inline-flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-bright"
             aria-label={`${station.name} home`}
           >
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-leaf-bright text-forest">
-              <Radio size={24} aria-hidden="true" />
-            </span>
+            <img
+              src={station.logoPath}
+              alt=""
+              className="h-14 w-[6.5rem] shrink-0 object-contain"
+            />
             <span>
               <span className="block font-display font-bold">Nzhelele FM</span>
               <span className="block text-xs text-white/60">{station.frequency}</span>
