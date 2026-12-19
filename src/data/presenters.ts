@@ -90,7 +90,7 @@ export const presenters: Presenter[] = [
     biography: 'Sports commentator and Radio Sports host.',
     programme: 'R523 Morning Drive',
     musicInterests: [],
-    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Maks.jpg`,
+    imageUrl: null,
     socialMediaLinks: [],
   },
   {
