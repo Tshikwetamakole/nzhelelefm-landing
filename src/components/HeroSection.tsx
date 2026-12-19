@@ -32,16 +32,16 @@ export function HeroSection() {
           <p className="mt-8 text-sm font-medium text-white/55">{station.tagline}</p>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[470px]">
+        <div className="relative mx-auto w-full max-w-[560px]">
           <div className="absolute -inset-5 rounded-[2.5rem] border border-white/10" aria-hidden="true" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white p-3 shadow-2xl shadow-black/30 sm:p-5">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white p-3 shadow-2xl shadow-black/30 sm:p-4">
             <img
-              src={station.logoPath}
-              alt={`${station.name} logo`}
-              width="1536"
-              height="1024"
+              src={station.heroImagePath}
+              alt="Nzhelele FM studio with its broadcast console and headphones"
+              width="1366"
+              height="768"
               fetchPriority="high"
-              className="h-auto w-full rounded-2xl"
+              className="aspect-[16/10] w-full rounded-2xl object-cover"
             />
           </div>
           <div className="absolute -bottom-5 -left-5 hidden items-center gap-3 rounded-2xl border border-white/10 bg-forest-soft px-5 py-4 shadow-xl sm:flex">

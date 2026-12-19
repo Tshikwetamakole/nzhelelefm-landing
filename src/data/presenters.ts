@@ -20,7 +20,7 @@ export const presenters: Presenter[] = [
     biography:'Journalist, newsreader and editor at Nzhelele FM. Selected in 2025 for the JournalismAI Academy, a Google News Initiative programme, as one of four South African media leaders from 194 applicants across 36 countries. Hosts My Journey My Future.',
     programme: 'My Journey My Future',
     musicInterests: [],
-    imageUrl: null,
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Dakalo.jpg`,
     socialMediaLinks: [],
   },
   {
@@ -30,7 +30,7 @@ export const presenters: Presenter[] = [
     biography: biographyToBeConfirmed,
     programme: 'O Ri Dededza',
     musicInterests: [],
-    imageUrl: null,
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Mulalo Tshishonga.jpg`,
     socialMediaLinks: [],
   },
   {
@@ -40,7 +40,7 @@ export const presenters: Presenter[] = [
     biography: 'Professional Coach, Radio Sports Show host and producer.',
     programme: 'Sports Talk',
     musicInterests: [],
-    imageUrl: null,
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Itani Netshivhulana.jpg`,
     socialMediaLinks: [],
   },
   {
@@ -50,7 +50,7 @@ export const presenters: Presenter[] = [
     biography: 'Tshivenda musician, founder and lead vocalist of the romance and reggae group Cornerstone, known for "Thusani" and "Ri toda u divha". Hosts Reggae Sounds.',
     musicInterests: ['Reggae', 'Tshivenda romance'],
     programme: 'Reggae Sounds',
-    imageUrl: null,
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Tshisevhe.jpg`,
     socialMediaLinks: [],
   },
   {
@@ -70,7 +70,7 @@ export const presenters: Presenter[] = [
     biography: 'Radio Host and Master of Ceremonies',
     programme: 'Zwamulovha',
     musicInterests: [],
-    imageUrl: null,
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Foster Blackman Mulaudzi.jpeg`,
     socialMediaLinks: [],
   },
   {
@@ -80,7 +80,7 @@ export const presenters: Presenter[] = [
     biography: 'Sports commentator and Radio Newsreader and journalist.',
     programme: 'Khavho ya Mafhungo',
     musicInterests: [],
-    imageUrl: null,
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Urineevho Manwadu.jpg`,
     socialMediaLinks: [],
   },
   {
@@ -90,7 +90,7 @@ export const presenters: Presenter[] = [
     biography: 'Sports commentator and Radio Sports host.',
     programme: 'R523 Morning Drive',
     musicInterests: [],
-    imageUrl: null,
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Maks.jpg`,
     socialMediaLinks: [],
   },
   {
@@ -100,7 +100,7 @@ export const presenters: Presenter[] = [
     biography: 'Jazz maestro and Radio Host. Hosts Jazz Sounds.',
     programme: 'Jazz',
     musicInterests: ['Jazz', 'Soul', 'R&B'],
-    imageUrl: null,
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Joseph Sinyosi.jpg`,
     socialMediaLinks: [],
   },
 ];

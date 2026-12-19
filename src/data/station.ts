@@ -7,4 +7,5 @@ export const station = {
   location: 'Muhanganei Complex, Siloam, Nzhelele, Limpopo.',
   facebookPageUrl: 'https://www.facebook.com/NzheleleFmwhereyourheartis',
   logoPath: `${import.meta.env.BASE_URL}images/nzhelele_fm_logo_768.png`,
+  heroImagePath: `${import.meta.env.BASE_URL}images/hero.jpg`,
 };
