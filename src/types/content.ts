@@ -37,5 +37,9 @@ export interface CommunityEvent {
 export interface AdvertisingService {
   id: string;
   title: string;
-  description: string;
+}
+
+export interface AdvertisingRate {
+  label: string;
+  rate: string;
 }

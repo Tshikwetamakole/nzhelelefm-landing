@@ -70,7 +70,7 @@ export const presenters: Presenter[] = [
     biography: 'Radio Sports Show host and producer. Hosts Sports Talk.',
     programme: 'Sports Talk',
     musicInterests: [],
-    imageUrl: null,
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Liguluvhe.jpeg`,
     socialMediaLinks: [],
   },
   {

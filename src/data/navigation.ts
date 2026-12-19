@@ -5,6 +5,7 @@ export interface NavigationItem {
 
 export const navigationItems: NavigationItem[] = [
   { label: 'Listen live', href: '#listen' },
+  { label: 'About', href: '#about' },
   { label: 'Schedule', href: '#schedule' },
   { label: 'Presenters', href: '#presenters' },
   { label: 'Community', href: '#community' },

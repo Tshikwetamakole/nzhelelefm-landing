@@ -11,6 +11,7 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
+  scroll-padding-block-start: 5.5rem;
 }
 
 * {
@@ -148,16 +149,6 @@ img {
   place-items: center;
   color: #347f37;
   background: linear-gradient(135deg, #eef2eb, #dcebd6);
-}
-
-.live-player-frame {
-  display: block;
-  width: 100%;
-  min-height: 14rem;
-  aspect-ratio: 575 / 250;
-  border: 0;
-  border-radius: 1rem;
-  background: #eef2eb;
 }
 
 .footer-link {

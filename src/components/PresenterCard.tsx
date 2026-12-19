@@ -16,10 +16,10 @@ export function PresenterCard({ presenter }: PresenterCardProps) {
 
   return (
     <article className="overflow-hidden rounded-3xl border border-forest/10 bg-white shadow-sm">
-      <div className="relative aspect-[4/3] overflow-hidden bg-forest">
+      <div className="relative aspect-[4/3] overflow-hidden bg-mist">
         {presenter.imageUrl ? (
           <img
-            className="h-full w-full object-cover"
+            className="h-full w-full object-contain"
             src={presenter.imageUrl}
             alt={`Portrait of ${presenter.radioName || presenter.fullName}`}
             loading="lazy"

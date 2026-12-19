@@ -10,6 +10,7 @@ import { PresentersDirectory } from './components/PresentersDirectory';
 import { ProgrammeSchedule } from './components/ProgrammeSchedule';
 import { SectionHeading } from './components/SectionHeading';
 import { ContentState } from './components/ContentState';
+import { StationProfile } from './components/StationProfile';
 import { events, newsItems } from './data/homepage';
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
       <main id="main-content" tabIndex={-1}>
         <HeroSection />
         <LivePlayer />
+        <StationProfile />
 
         <ProgrammeSchedule />
 

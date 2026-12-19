@@ -1,39 +1,76 @@
-import type { AdvertisingService } from '../types/content';
+import type { AdvertisingRate, AdvertisingService } from '../types/content';
 
 export const advertisingServices: AdvertisingService[] = [
   {
-    id: 'radio-advertising',
-    title: 'Radio advertising',
-    description: 'Ask about advertising your business, service or message on air.',
+    id: 'radio-advertising-campaigns',
+    title: 'Radio Advertising Campaigns',
   },
   {
-    id: 'sponsored-programmes',
-    title: 'Sponsored programmes',
-    description: 'Explore sponsorship opportunities for station programmes.',
+    id: 'business-promotions',
+    title: 'Business Promotions',
   },
   {
-    id: 'business-interviews',
-    title: 'Business interviews',
-    description: 'Discuss an interview opportunity to introduce your business.',
+    id: 'event-announcements',
+    title: 'Event Announcements',
   },
   {
-    id: 'outside-broadcasts',
-    title: 'Outside broadcasts',
-    description: 'Enquire about bringing station coverage to your event or location.',
+    id: 'church-community-notices',
+    title: 'Church & Community Notices',
   },
   {
-    id: 'event-coverage',
-    title: 'Event coverage',
-    description: 'Ask about coverage options for an upcoming event.',
+    id: 'brand-awareness-campaigns',
+    title: 'Brand Awareness Campaigns',
   },
   {
-    id: 'promotional-campaigns',
-    title: 'Promotional campaigns',
-    description: 'Explore ways to promote a campaign with the station.',
+    id: 'voice-over-recording',
+    title: 'Voice Over Recording',
   },
   {
-    id: 'community-partnerships',
-    title: 'Community partnerships',
-    description: 'Start a conversation about working together on a community initiative.',
+    id: 'sponsored-interviews',
+    title: 'Sponsored Interviews',
   },
+  {
+    id: 'public-service-announcements',
+    title: 'Public Service Announcements',
+  },
+  {
+    id: 'promotional-mentions-live-reads',
+    title: 'Promotional Mentions & Live Reads',
+  },
+];
+
+export const dailyAdvertisingRates: AdvertisingRate[] = [
+  { label: '06H00-09H00', rate: 'R200' },
+  { label: '09H00-12H00', rate: 'R150' },
+  { label: '12H00-14H00', rate: 'R150' },
+  { label: '14H00-16H00', rate: 'R200' },
+  { label: '16H00-18H00', rate: 'R200' },
+  { label: '18H00-21H00', rate: 'R150' },
+  { label: '21H00-00H00', rate: 'R100' },
+];
+
+export const monthlyAdvertisingRates: AdvertisingRate[] = [
+  { label: '06H00-09H00', rate: 'R120' },
+  { label: '09H00-12H00', rate: 'R80' },
+  { label: '12H00-14H00', rate: 'R80' },
+  { label: '14H00-16H00', rate: 'R120' },
+  { label: '16H00-18H00', rate: 'R120' },
+  { label: '18H00-21H00', rate: 'R120' },
+  { label: '21H00-00H00', rate: 'R80' },
+];
+
+export const interviewRates: AdvertisingRate[] = [
+  { label: '3 min', rate: 'R350' },
+  { label: '5 min', rate: 'R500' },
+  { label: '10 min', rate: 'R1000' },
+  { label: '15 min', rate: 'R1400' },
+  { label: '30 min', rate: 'R2500' },
+];
+
+export const outsideBroadcastRates: AdvertisingRate[] = [
+  { label: '30 min', rate: 'R1500' },
+  { label: '1 hour', rate: 'R1800' },
+  { label: '2 hours', rate: 'R2200' },
+  { label: '3 hours', rate: 'R2400' },
+  { label: '4 hours', rate: 'R3200' },
 ];

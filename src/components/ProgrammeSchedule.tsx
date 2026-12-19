@@ -111,7 +111,7 @@ export function ProgrammeSchedule() {
         <SectionHeading
           eyebrow="On air"
           title="Weekly programme schedule"
-          description="Browse the listed programmes by week or choose a day to see its timetable."
+          description="A balanced mix of information, education, entertainment and community-oriented content. Browse the listed programmes by week or choose a day to see its timetable."
           id="schedule-title"
         />
 

@@ -17,7 +17,7 @@ export function HeroSection() {
             <span className="mt-2 block text-leaf-bright">close to the heart.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-8 text-white/70">
-            Information, education, entertainment and a platform for community voices from Nzhelele FM.
+            A trusted community broadcasting platform for information, education, entertainment and local voices in the Nzhelele Valley and surrounding communities.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <ButtonLink href="#listen" aria-label="Listen live to Nzhelele FM 103.0 Community Radio">
