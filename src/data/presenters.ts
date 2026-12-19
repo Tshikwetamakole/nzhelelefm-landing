@@ -5,29 +5,33 @@ const biographyToBeConfirmed = 'Biography to be confirmed.';
 export const presenters: Presenter[] = [
   {
     id: 'rudzani-tshikovha',
-    radioName: null,
+    radioName: 'Rhuu Tshikovha',
     fullName: 'Rudzani Tshikovha',
-    biography: biographyToBeConfirmed,
+    biography: `Rhuu Tshikovha hosts the R523 Morning Drive on Nzhelele FM 103.0, weekdays 06:00–09:00. Every morning she opens the day with birthday wishes, weather, headlines, sports and traffic, and her signature "Vha khou vusa nnyi?" segment — where listeners name the village they're waking up in, then wake five more people — has turned a breakfast show into a neighbourhood roll call.
+
+Born Rudzani Cheron Mudzielwana in Tshixwadza in the Dzimauli area, she sang in Sunday school and later joined Extreme Worship, serving as a worship leader at Lighthouse Covenant and Light of the Nations Church. Discovered by Dan "Splash" Tshanda, she released her debut album Madzanga in 2016 and won Best Gospel Album at the Afri-Dzonga Music Awards. Singles include Vhuthihi and Let Us Rejoice.
+
+Off air she is a songwriter, perfumer, beader and managing director of Che Events Management and Che Couture — and the neighbour who knows everyone's name.`,
     programme: 'R523 Morning Drive',
-    musicInterests: [],
+    musicInterests: ['Worship and praise'],
     imageUrl: `${import.meta.env.BASE_URL}images/presenters/Rudzani Tshikovha.jpg`,
-    socialMediaLinks: [],
+    socialMediaLinks: [{ platform: 'Facebook', url: 'https://www.facebook.com/rhuu.tshikovha' }],
   },
   {
     id: 'peter-mnangagwa',
-    radioName: null,
-    fullName: 'Peter Mnangagwa',
-    biography: biographyToBeConfirmed,
-    programme: null,
+    radioName: 'Mnangagwa',
+    fullName: 'Peter Tofana',
+    biography: 'Rhumba Beats host, Maths and Science teacher and Afterschool tutor.',
+    programme: 'Rhumba Beats',
     musicInterests: [],
     imageUrl: `${import.meta.env.BASE_URL}images/presenters/Peter Mnangagwa.jpeg`,
     socialMediaLinks: [],
   },
   {
     id: 'dakalo-carol-manenzhe',
-    radioName: null,
+    radioName: 'Dee Kay',
     fullName: 'Dakalo Carol Manenzhe',
-    biography:'Journalist, newsreader and editor at Nzhelele FM. Selected in 2025 for the JournalismAI Academy, a Google News Initiative programme, as one of four South African media leaders from 194 applicants across 36 countries. Hosts My Journey My Future.',
+    biography: 'Journalist, newsreader and editor at Nzhelele FM. Selected in 2025 for the JournalismAI Academy, a Google News Initiative programme, as one of four South African media leaders from 194 applicants across 36 countries. Hosts My Journey My Future.',
     programme: 'My Journey My Future',
     musicInterests: [],
     imageUrl: `${import.meta.env.BASE_URL}images/presenters/Dakalo.jpg`,
@@ -35,9 +39,9 @@ export const presenters: Presenter[] = [
   },
   {
     id: 'mulalo-tshishonga',
-    radioName: 'Mulalo Lally Tshishonga',
+    radioName: 'Lally Tshishonga',
     fullName: 'Mulalo Tshishonga',
-    biography: biographyToBeConfirmed,
+    biography: 'Host of O Ri Dededza.',
     programme: 'O Ri Dededza',
     musicInterests: [],
     imageUrl: `${import.meta.env.BASE_URL}images/presenters/Mulalo Tshishonga.jpg`,
@@ -48,7 +52,11 @@ export const presenters: Presenter[] = [
     id: 'itani-netshivhulana',
     radioName: 'The African Coach Muraida',
     fullName: 'Itani Netshivhulana',
-    biography: 'Professional Coach, Radio Sports Show host and producer.',
+    biography: `Itani Netshivhulana, known to listeners and players alike as "Coach Muraida," is Nzhelele FM's sports talk host and one of the Vhembe region's most recognisable football men.
+
+Born and raised around Tshithuthuni and Siloam, he built Muraida FC from the ground up, running it out of Sendedza village in the Safa Vhembe regional league before it grew into Muraida Youth Sports Development — a structure built around giving young players somewhere to go, and a squad to belong to. In July 2022 he was elected general secretary of the Makhado Local Football Association, then removed three months later in a residency dispute that split the region; he fought it on the principle that objections should be raised at congress, not months after the vote.
+
+That is the temperament he brings to air: a coach's eye for the game, an administrator's grasp of its politics, and no appetite for the polite version.`,
     programme: 'Sports Talk',
     musicInterests: [],
     imageUrl: `${import.meta.env.BASE_URL}images/presenters/Itani Netshivhulana.jpg`,
@@ -57,9 +65,15 @@ export const presenters: Presenter[] = [
   },
   {
     id: 'avharivhudzi-tshisevhe',
-    radioName: null,
-    fullName: 'Avharivhudzi Tshisevhe',
-    biography: 'Tshivenda musician, founder and lead vocalist of the romance and reggae group Cornerstone, known for "Thusani" and "Ri toda u divha". Hosts Reggae Sounds.',
+    radioName: 'A.J Tshisevhe',
+    fullName: 'A. Joseph Tshisevhe',
+    biography: `A.J. Tshisevhe — Avharivhudzi Tshisevhe — hosts Reggae Sounds on Nzhelele FM and leads Cornerstone, the Vhembe band that put Tshivenda reggae on the national map. Nearly two decades in, he is still its engine and its loudest, most stubborn voice.
+
+He founded Cornerstone in 2008 and gave its sound a name of its own: stone music, a run between reggae, soul and pop. Their 2012 third album Tshanduko/Changes and 2016 follow-up Revelations built a following across the country, and "Thusani" — a song about unemployed parents scraping for their children — still gets steady airplay on national and community radio.
+
+Cornerstone split in 2023 over the money problem every Tshivenda musician knows, then came back: a reunion in 2024, a fifth album and a comeback tour in 2025. He is also a director of the Ngoma Lungundu Arts Festival.
+
+"We want to touch lives," he says simply. "Our music should heal, inspire and connect people."`,
     musicInterests: ['Reggae', 'Tshivenda romance'],
     programme: 'Reggae Sounds',
     imageUrl: `${import.meta.env.BASE_URL}images/presenters/Tshisevhe.jpg`,
