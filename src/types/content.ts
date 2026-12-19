@@ -14,6 +14,7 @@ export interface Presenter {
   programme: string | null;
   musicInterests: string[];
   imageUrl: string | null;
+  imageAlt?: string;
   socialMediaLinks: { platform: string; url: string }[];
 }
 

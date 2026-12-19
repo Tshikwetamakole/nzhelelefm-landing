@@ -7,6 +7,9 @@ interface PresenterCardProps {
 }
 
 export function PresenterCard({ presenter }: PresenterCardProps) {
+  const hasDistinctRadioName =
+    presenter.radioName !== null && presenter.radioName !== presenter.fullName;
+  const shouldShowFullName = !presenter.radioName || hasDistinctRadioName;
   const programmeSchedule = presenter.programme
     ? scheduledProgrammes.find((programme) => programme.name === presenter.programme)
     : undefined;
@@ -21,7 +24,7 @@ export function PresenterCard({ presenter }: PresenterCardProps) {
           <img
             className="h-full w-full object-contain"
             src={presenter.imageUrl}
-            alt={`Portrait of ${presenter.radioName || presenter.fullName}`}
+            alt={presenter.imageAlt ?? `Portrait of ${presenter.radioName || presenter.fullName}`}
             loading="lazy"
           />
         ) : (
@@ -44,9 +47,11 @@ export function PresenterCard({ presenter }: PresenterCardProps) {
           {presenter.radioName || presenter.fullName}
         </h3>
         <p className="mt-1 text-sm text-muted">
-          {presenter.radioName
+          {hasDistinctRadioName
             ? `Full name: ${presenter.fullName}`
-            : 'Radio name to be confirmed'}
+            : presenter.radioName
+              ? `Presenter name: ${presenter.radioName}`
+              : 'Radio name to be confirmed'}
         </p>
         {presenter.programme && (
           <p className="mt-4 inline-flex max-w-full rounded-full bg-mist px-3 py-1.5 text-sm font-semibold text-leaf">
@@ -65,15 +70,19 @@ export function PresenterCard({ presenter }: PresenterCardProps) {
           </summary>
           <dl className="mt-3 space-y-4 text-sm">
             <div>
-              <dt className="font-semibold text-ink">Radio name</dt>
+              <dt className="font-semibold text-ink">
+                {presenter.radioName && !hasDistinctRadioName ? 'Presenter name' : 'Radio name'}
+              </dt>
               <dd className="mt-1 leading-6 text-muted">
                 {presenter.radioName || 'To be confirmed.'}
               </dd>
             </div>
-            <div>
-              <dt className="font-semibold text-ink">Full name</dt>
-              <dd className="mt-1 leading-6 text-muted">{presenter.fullName}</dd>
-            </div>
+            {shouldShowFullName && (
+              <div>
+                <dt className="font-semibold text-ink">Full name</dt>
+                <dd className="mt-1 leading-6 text-muted">{presenter.fullName}</dd>
+              </div>
+            )}
             <div>
               <dt className="font-semibold text-ink">Biography</dt>
               <dd className="mt-1 leading-6 text-muted">{presenter.biography}</dd>

@@ -4,6 +4,8 @@ export const station = {
   tagline: 'Where Your Heart Is.',
   email: 'nzhelelefm@gmail.com',
   studioLine: '066 404 6732',
+  enquiriesLine: '063 527 3250',
+  musicEmail: 'nzhelelefmmusic@gmail.com',
   location: 'Muhanganei Complex, Siloam, Nzhelele, Limpopo, South Africa.',
   coverageArea: 'Nzhelele Valley and surrounding communities.',
   primaryLanguages: 'Primarily Tshivenda, with English and other relevant languages used where appropriate.',

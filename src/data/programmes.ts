@@ -49,7 +49,7 @@ export const scheduledProgrammes: ScheduledProgramme[] = [
     broadcastDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     startTime: '09:00',
     endTime: '12:00',
-    presenterNames: [],
+    presenterNames: ['Chief Leshiba'],
     category: unconfirmed,
     imageUrl: null,
     genre: unconfirmed,
@@ -163,13 +163,25 @@ export const scheduledProgrammes: ScheduledProgramme[] = [
     genre: unconfirmed,
   },
   {
+    id: 'murendeni',
+    name: 'Murendeni',
+    description: descriptionToBeConfirmed,
+    broadcastDays: ['Sunday'],
+    startTime: '06:00',
+    endTime: '09:00',
+    presenterNames: ['Khadziya Ramalisa'],
+    category: unconfirmed,
+    imageUrl: null,
+    genre: unconfirmed,
+  },
+  {
     id: 'triple-jazz',
     name: 'Triple Jazz',
     description: descriptionToBeConfirmed,
     broadcastDays: ['Sunday'],
     startTime: '13:00',
     endTime: '15:00',
-    presenterNames: [],
+    presenterNames: ['Mr Blues'],
     category: unconfirmed,
     imageUrl: null,
     genre: unconfirmed,
@@ -188,12 +200,12 @@ export const scheduledProgrammes: ScheduledProgramme[] = [
   },
   {
     id: 'nyandadza-luambo',
-    name: 'Nyandadza Luambo',
+    name: 'Nyandadza Lyambo',
     description: descriptionToBeConfirmed,
     broadcastDays: ['Sunday'],
     startTime: '18:00',
     endTime: '22:00',
-    presenterNames: [],
+    presenterNames: ['Mathoho (Mukololo wa Tshiombo)'],
     category: unconfirmed,
     imageUrl: null,
     genre: unconfirmed,
@@ -246,7 +258,8 @@ export function getScheduleStatus(now: Date): ScheduleStatus {
   const current =
     todaysProgrammes.find((programme) => {
       const start = timeToMinutes(programme.startTime);
-      const end = timeToMinutes(programme.endTime) || 24 * 60;
+      const parsedEnd = timeToMinutes(programme.endTime);
+      const end = parsedEnd === 0 ? 24 * 60 : parsedEnd;
       return currentMinutes >= start && currentMinutes < end;
     }) ?? null;
 

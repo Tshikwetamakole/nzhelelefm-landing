@@ -24,7 +24,7 @@ export function HeroSection() {
               Listen live
               <ArrowRight size={18} aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="#programmes" variant="secondary">
+            <ButtonLink href="#schedule" variant="secondary">
               Explore programmes
               <ArrowDown size={17} aria-hidden="true" />
             </ButtonLink>

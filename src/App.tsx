@@ -25,9 +25,9 @@ function App() {
         <LivePlayer />
         <StationProfile />
 
-        <ProgrammeSchedule />
-
         <PresentersDirectory />
+
+        <ProgrammeSchedule />
 
         <section className="section-padding bg-mist" id="community" aria-labelledby="community-title">
           <div className="section-shell">

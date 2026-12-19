@@ -70,13 +70,14 @@ export function AdvertisingSection() {
         <div className="mt-14">
           <h3 className="font-display text-2xl font-bold text-ink">Advertising rates</h3>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-muted">
-            Rates are shown as listed on the supplied rate card and may change without notice. The card does not
-            specify the advert duration or frequency covered by the daily and monthly slot rates; please confirm
-            these details and airtime availability with the station before booking.
+            Rates are shown as listed on the supplied rate card and may change without notice. For a monthly
+            booking, multiply the listed monthly slot rate by the number of days in that month. The card does
+            not specify the advert duration or frequency covered by each slot rate; please confirm these
+            details and airtime availability with the station before booking.
           </p>
           <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <RateTable title="Daily advertising" rates={dailyAdvertisingRates} />
-            <RateTable title="Monthly advertising" rates={monthlyAdvertisingRates} />
+            <RateTable title="Monthly advertising (per-day rate)" rates={monthlyAdvertisingRates} />
             <RateTable title="Interviews" rates={interviewRates} />
             <RateTable title="Outside broadcasts" rates={outsideBroadcastRates} />
           </div>

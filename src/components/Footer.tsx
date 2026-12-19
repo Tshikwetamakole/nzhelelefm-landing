@@ -1,8 +1,10 @@
-import { ArrowUp, Facebook, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUp, Facebook, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { navigationItems } from '../data/navigation';
 import { station } from '../data/station';
 
 export function Footer() {
+  const studioWhatsappNumber = station.studioLine.replace(/\D/g, '').replace(/^0/, '27');
+
   return (
     <footer id="footer" className="bg-forest text-white">
       <div className="section-shell grid gap-10 py-12 md:grid-cols-[1fr_auto] md:items-center lg:grid-cols-[1fr_auto_auto]">
@@ -41,10 +43,39 @@ export function Footer() {
             <li>
               <a
                 className="inline-flex min-h-11 items-center gap-2 rounded-lg hover:text-leaf-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-bright"
+                href={`https://wa.me/${studioWhatsappNumber}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle size={17} aria-hidden="true" />
+                Studio WhatsApp: {station.studioLine}
+              </a>
+            </li>
+            <li>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg hover:text-leaf-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-bright"
+                href={`tel:${station.enquiriesLine.replace(/\s/g, '')}`}
+              >
+                <Phone size={17} aria-hidden="true" />
+                Enquiries: {station.enquiriesLine}
+              </a>
+            </li>
+            <li>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg hover:text-leaf-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-bright"
                 href={`mailto:${station.email}`}
               >
                 <Mail size={17} aria-hidden="true" />
-                {station.email}
+                General enquiries: {station.email}
+              </a>
+            </li>
+            <li>
+              <a
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg hover:text-leaf-bright focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-bright"
+                href={`mailto:${station.musicEmail}?subject=Music%20submission%20or%20interview%20enquiry`}
+              >
+                <Mail size={17} aria-hidden="true" />
+                Music submissions &amp; interviews: {station.musicEmail}
               </a>
             </li>
             <li className="flex items-start gap-2 py-2">
