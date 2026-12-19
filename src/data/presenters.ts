@@ -1,4 +1,3 @@
-import { Radio } from 'lucide-react';
 import type { Presenter } from '../types/content';
 
 const biographyToBeConfirmed = 'Biography to be confirmed.';
@@ -98,7 +97,7 @@ export const presenters: Presenter[] = [
     id: 'joseph-sinyosi',
     radioName: 'Mr Blues',
     fullName: 'Joseph Sinyosi',
-    biography: Jazz maestro and Radio Host. Hosts Jazz Sounds.',
+    biography: 'Jazz maestro and Radio Host. Hosts Jazz Sounds.',
     programme: 'Jazz',
     musicInterests: ['Jazz', 'Soul', 'R&B'],
     imageUrl: null,
