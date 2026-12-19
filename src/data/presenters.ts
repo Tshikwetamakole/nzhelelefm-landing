@@ -10,7 +10,17 @@ export const presenters: Presenter[] = [
     biography: biographyToBeConfirmed,
     programme: 'R523 Morning Drive',
     musicInterests: [],
-    imageUrl: null,
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Rudzani Tshikovha.jpg`,
+    socialMediaLinks: [],
+  },
+  {
+    id: 'peter-mnangagwa',
+    radioName: null,
+    fullName: 'Peter Mnangagwa',
+    biography: biographyToBeConfirmed,
+    programme: null,
+    musicInterests: [],
+    imageUrl: `${import.meta.env.BASE_URL}images/presenters/Peter Mnangagwa.jpeg`,
     socialMediaLinks: [],
   },
   {
