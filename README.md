@@ -2,11 +2,13 @@
 
 ## Publishing with GitHub Pages
 
-GitHub Pages publishes the site at <https://tshikwetamakole.github.io/nzhelelefm-landing/>.
+GitHub Pages publishes the site at <https://nzhelelefm.org.za/>.
 
 1. In the repository settings, open **Pages** and set the build and deployment source to **GitHub Actions**.
-2. Push changes to `main` to build and deploy automatically, or run **Deploy to GitHub Pages** from the **Actions** tab using **Run workflow**.
-3. Check the workflow run in **Actions**. Deployment runs only after `npm ci` and `npm run build` succeed; build or deployment errors fail the run.
+2. Set the custom domain to `nzhelelefm.org.za` in **Settings → Pages**.
+3. Configure the domain's DNS for GitHub Pages: set the apex (`@`) A records to `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, and `185.199.111.153`; set `www` as a CNAME to `tshikwetamakole.github.io`.
+4. After DNS has updated and GitHub Pages verifies the domain, enable **Enforce HTTPS** in **Settings → Pages**.
+5. Push changes to `main` to build and deploy automatically, or run **Deploy to GitHub Pages** from the **Actions** tab using **Run workflow**. Check the workflow run in **Actions**; deployment runs only after `npm ci` and `npm run build` succeed.
 
 To check a production build locally, run:
 
@@ -15,4 +17,6 @@ npm ci
 npm run build
 ```
 
-Vite is configured with the repository project path (`/nzhelelefm-landing/`), and the build uploads `dist/`. Keep public assets referenced using Vite's base URL so they resolve from the project path. The Zeno.FM player uses its configured HTTPS embed URL, which remains independent of the site's project path.
+Vite builds from the domain root (`/`), and `public/CNAME` adds the custom domain to the deployed Pages artifact. The build uploads `dist/`. Keep public assets referenced using Vite's base URL. The Zeno.FM player uses its configured HTTPS embed URL, which is independent of the site's domain.
+
+The DNS records supplied for the domain currently point the apex and `www` to `102.208.231.65`; replace those website records with the GitHub Pages records above for this deployment. Leave the mail-related records, nameservers, and unrelated TXT records unchanged.
