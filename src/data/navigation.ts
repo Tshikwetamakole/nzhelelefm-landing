@@ -4,12 +4,13 @@ export interface NavigationItem {
 }
 
 export const navigationItems: NavigationItem[] = [
-  { label: 'Listen live', href: '#listen' },
-  { label: 'About', href: '#about' },
-  { label: 'Schedule', href: '#schedule' },
-  { label: 'Presenters', href: '#presenters' },
-  { label: 'Community', href: '#community' },
-  { label: 'Events', href: '#events' },
-  { label: 'Advertise', href: '#advertise' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Listen live', href: '/listen/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Schedule', href: '/schedule/' },
+  { label: 'Presenters', href: '/presenters/' },
+  { label: 'Programmes', href: '/programmes/' },
+  { label: 'Community', href: '/community/' },
+  { label: 'Events', href: '/events/' },
+  { label: 'Advertise', href: '/advertise/' },
+  { label: 'Contact', href: '/contact/' },
 ];

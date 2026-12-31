@@ -19,4 +19,6 @@ npm run build
 
 Vite builds from the domain root (`/`), and `public/CNAME` adds the custom domain to the deployed Pages artifact. The build uploads `dist/`. Keep public assets referenced using Vite's base URL. The Zeno.FM player uses its configured HTTPS embed URL, which is independent of the site's domain.
 
+The production build prerenders the homepage and station sections as standalone HTML pages. Presenter profiles use `/presenters/<presenter-id>/`, and programme profiles use `/programmes/<programme-id>/`. Each page gets its own title, description, canonical URL, and crawlable content; the build also writes `sitemap.xml` into `dist/`. Update `src/data/routes.ts` when adding public pages.
+
 The DNS records supplied for the domain currently point the apex and `www` to `102.208.231.65`; replace those website records with the GitHub Pages records above for this deployment. Leave the mail-related records, nameservers, and unrelated TXT records unchanged.

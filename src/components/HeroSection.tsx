@@ -20,11 +20,11 @@ export function HeroSection() {
             A trusted community broadcasting platform for information, education, entertainment and local voices in the Nzhelele Valley and surrounding communities.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <ButtonLink href="#listen" aria-label="Listen live to Nzhelele FM 103.0 Community Radio">
+            <ButtonLink href="/listen/" aria-label="Listen live to Nzhelele FM 103.0 Community Radio">
               Listen live
               <ArrowRight size={18} aria-hidden="true" />
             </ButtonLink>
-            <ButtonLink href="#schedule" variant="secondary">
+            <ButtonLink href="/schedule/" variant="secondary">
               Explore programmes
               <ArrowDown size={17} aria-hidden="true" />
             </ButtonLink>
@@ -40,7 +40,6 @@ export function HeroSection() {
               alt="Nzhelele FM studio with its broadcast console and headphones"
               width="1366"
               height="768"
-              fetchPriority="high"
               className="aspect-[16/10] w-full rounded-2xl object-cover"
             />
           </div>

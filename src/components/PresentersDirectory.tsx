@@ -21,10 +21,6 @@ export function PresentersDirectory() {
             <PresenterCard key={presenter.id} presenter={presenter} />
           ))}
         </div>
-        <p className="mt-6 text-sm leading-6 text-muted">
-          Presenter biographies, on-air details, music interests and social links will be updated
-          when supplied and approved by the station.
-        </p>
       </div>
     </section>
   );

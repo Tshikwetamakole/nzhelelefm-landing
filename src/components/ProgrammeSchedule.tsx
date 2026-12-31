@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import {
   getProgrammesForDay,
   getScheduleStatus,
+  scheduledProgrammes,
   stationTimeZone,
   weekDays,
   type ScheduledProgramme,
@@ -84,22 +85,27 @@ function ProgrammeDetails({ programme }: { programme: ScheduledProgramme }) {
 
 export function ProgrammeSchedule() {
   const [view, setView] = useState<'week' | 'day'>('week');
-  const [selectedDay, setSelectedDay] = useState<WeekDay>(() => {
-    const weekday = new Intl.DateTimeFormat('en-US', {
-      timeZone: stationTimeZone,
-      weekday: 'long',
-    }).format(new Date());
-    return weekDays.includes(weekday as WeekDay) ? (weekday as WeekDay) : 'Monday';
-  });
-  const [now, setNow] = useState(() => new Date());
-  const scheduleStatus = getScheduleStatus(now);
+  const [selectedDay, setSelectedDay] = useState<WeekDay>('Monday');
+  const [now, setNow] = useState<Date | null>(null);
+  const scheduleStatus = now ? getScheduleStatus(now) : null;
 
   useEffect(() => {
-    const intervalId = window.setInterval(() => setNow(new Date()), 60_000);
+    function updateClock() {
+      const currentTime = new Date();
+      const weekday = new Intl.DateTimeFormat('en-US', {
+        timeZone: stationTimeZone,
+        weekday: 'long',
+      }).format(currentTime);
+      setNow(currentTime);
+      if (weekDays.includes(weekday as WeekDay)) {
+        setSelectedDay(weekday as WeekDay);
+      }
+    }
+
+    updateClock();
+    const intervalId = window.setInterval(updateClock, 60_000);
     return () => window.clearInterval(intervalId);
   }, []);
-
-  const daysToShow = view === 'week' ? weekDays : [selectedDay];
 
   return (
     <section
@@ -118,7 +124,7 @@ export function ProgrammeSchedule() {
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           <section className="rounded-3xl bg-forest p-5 text-white sm:p-6" aria-label="Scheduled now">
             <p className="eyebrow !text-leaf-bright">Scheduled now</p>
-            {scheduleStatus.current ? (
+            {scheduleStatus?.current ? (
               <>
                 <h3 className="mt-3 font-display text-xl font-bold">{scheduleStatus.current.name}</h3>
                 <p className="mt-2 flex items-center gap-2 text-sm text-white/75">
@@ -128,14 +134,16 @@ export function ProgrammeSchedule() {
               </>
             ) : (
               <p className="mt-3 text-sm leading-6 text-white/75">
-                No programme is listed for this time.
+                {scheduleStatus
+                  ? 'No programme is listed for this time.'
+                  : 'Checking the station schedule…'}
               </p>
             )}
           </section>
 
           <section className="rounded-3xl border border-forest/10 bg-white p-5 sm:p-6" aria-label="Next scheduled programme">
             <p className="eyebrow">Next scheduled</p>
-            {scheduleStatus.upcoming && scheduleStatus.upcomingDay ? (
+            {scheduleStatus?.upcoming && scheduleStatus.upcomingDay ? (
               <>
                 <h3 className="mt-3 font-display text-xl font-bold text-ink">
                   {scheduleStatus.upcoming.name}
@@ -151,7 +159,11 @@ export function ProgrammeSchedule() {
                 </p>
               </>
             ) : (
-              <p className="mt-3 text-sm leading-6 text-muted">No upcoming programme is listed.</p>
+              <p className="mt-3 text-sm leading-6 text-muted">
+                {scheduleStatus
+                  ? 'No upcoming programme is listed.'
+                  : 'Checking the station schedule…'}
+              </p>
             )}
           </section>
         </div>
@@ -209,44 +221,50 @@ export function ProgrammeSchedule() {
           Only the listed broadcast times are shown. Unlisted times have not been filled in.
         </p>
 
-        <div className="mt-5 grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {daysToShow.map((day) => {
-            const dayProgrammes = getProgrammesForDay(day);
-
-            return (
-              <section
-                key={day}
-                className="rounded-3xl border border-forest/10 bg-white/70 p-4 sm:p-5"
-                aria-labelledby={`schedule-${day.toLowerCase()}`}
+        {view === 'week' ? (
+          <section className="mt-5" aria-labelledby="schedule-full-week">
+            <h3 id="schedule-full-week" className="sr-only">All listed programmes this week</h3>
+            <div className="grid items-start gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {scheduledProgrammes.map((programme) => (
+                <ProgrammeDetails key={programme.id} programme={programme} />
+              ))}
+            </div>
+          </section>
+        ) : (
+          <div className="mt-5 grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <section
+              className="rounded-3xl border border-forest/10 bg-white/70 p-4 sm:p-5"
+              aria-labelledby={`schedule-${selectedDay.toLowerCase()}`}
+            >
+              <h3
+                className="mb-4 flex items-center gap-2 font-display text-lg font-bold text-ink"
+                id={`schedule-${selectedDay.toLowerCase()}`}
               >
-                <h3
-                  className="mb-4 flex items-center gap-2 font-display text-lg font-bold text-ink"
-                  id={`schedule-${day.toLowerCase()}`}
-                >
-                  <CalendarDays size={19} className="text-leaf" aria-hidden="true" />
-                  {day}
-                </h3>
-                {dayProgrammes.length > 0 ? (
-                  <div className="space-y-3">
-                    {dayProgrammes.map((programme) => (
-                      <ProgrammeDetails key={programme.id} programme={programme} />
-                    ))}
-                  </div>
-                ) : (
-                  <p className="rounded-2xl bg-mist p-4 text-sm leading-6 text-muted">
-                    No programmes are listed for this day.
-                  </p>
-                )}
-              </section>
-            );
-          })}
-        </div>
+                <CalendarDays size={19} className="text-leaf" aria-hidden="true" />
+                {selectedDay}
+              </h3>
+              {getProgrammesForDay(selectedDay).length > 0 ? (
+                <div className="space-y-3">
+                  {getProgrammesForDay(selectedDay).map((programme) => (
+                    <ProgrammeDetails key={programme.id} programme={programme} />
+                  ))}
+                </div>
+              ) : (
+                <p className="rounded-2xl bg-mist p-4 text-sm leading-6 text-muted">
+                  No programmes are listed for this day.
+                </p>
+              )}
+            </section>
+          </div>
+        )}
 
         <p className="sr-only" aria-live="polite">
-          {scheduleStatus.current
+          {scheduleStatus?.current
             ? `Scheduled now: ${scheduleStatus.current.name}.`
-            : 'No programme is listed for this time.'}
-          {scheduleStatus.upcoming && scheduleStatus.upcomingDay
+            : scheduleStatus
+              ? 'No programme is listed for this time.'
+              : 'Schedule status is being updated.'}
+          {scheduleStatus?.upcoming && scheduleStatus.upcomingDay
             ? ` Next scheduled: ${scheduleStatus.upcoming.name}, ${scheduleStatus.upcomingDay} at ${scheduleStatus.upcoming.startTime}.`
             : ''}
         </p>
