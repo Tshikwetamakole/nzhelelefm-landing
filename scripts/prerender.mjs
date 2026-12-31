@@ -53,7 +53,15 @@ try {
         /<meta\s+property="og:description"[\s\S]*?\/>/,
         `<meta property="og:description" content="${escapeHtml(page.description)}" />`,
       )
-      .replace(/<meta\s+property="og:url"[\s\S]*?\/>/, `<meta property="og:url" content="${canonical}" />`);
+      .replace(/<meta\s+property="og:url"[\s\S]*?\/>/, `<meta property="og:url" content="${canonical}" />`)
+      .replace(
+        /<meta\s+name="twitter:title"[\s\S]*?\/>/,
+        `<meta name="twitter:title" content="${escapeHtml(page.title)}" />`,
+      )
+      .replace(
+        /<meta\s+name="twitter:description"[\s\S]*?\/>/,
+        `<meta name="twitter:description" content="${escapeHtml(page.description)}" />`,
+      );
 
     const destination =
       page.path === '/'

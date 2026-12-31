@@ -158,6 +158,12 @@ function App({ pathname }: { pathname: string }) {
     if (ogDescription) ogDescription.content = page.description;
     const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]');
     if (ogUrl) ogUrl.content = `https://nzhelelefm.org.za${page.path}`;
+    const twitterTitle = document.querySelector<HTMLMetaElement>('meta[name="twitter:title"]');
+    if (twitterTitle) twitterTitle.content = page.title;
+    const twitterDescription = document.querySelector<HTMLMetaElement>(
+      'meta[name="twitter:description"]',
+    );
+    if (twitterDescription) twitterDescription.content = page.description;
   }, [page.description, page.path, page.title]);
 
   let content;
