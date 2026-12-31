@@ -42,7 +42,7 @@ Off air she is a songwriter, perfumer, beader and managing director of Che Event
     radioName: 'Lally Tshishonga',
     fullName: 'Mulalo Tshishonga',
     biography: 'Host of O Ri Dededza.',
-    programme: 'O Ri Dededza',
+    programme: 'Murendeni',
     musicInterests: [],
     imageUrl: `${import.meta.env.BASE_URL}images/presenters/Mulalo Tshishonga.jpg`,
     imageAlt: 'Nzhelele FM promotional artwork featuring Mulalo Tshishonga on O Ri Dededza.',
@@ -50,7 +50,7 @@ Off air she is a songwriter, perfumer, beader and managing director of Che Event
   },
   {
     id: 'itani-nesthivhulana',
-    radioName: 'The African Teacher Muraida',
+    radioName: 'Vho-Muraida',
     fullName: 'Itani Nesthivhulana',
     biography: `Itani Nesthivhulana, known to listeners and players alike as "Coach Muraida," is Nzhelele FM's sports talk host and one of the Vhembe region's most recognisable football men.
 
@@ -65,7 +65,7 @@ That is the temperament he brings to air: a coach's eye for the game, an adminis
   },
   {
     id: 'avharivhudzi-tshisevhe',
-    radioName: 'A.J Tshisevhe',
+    radioName: 'Tshisevhe AJ Avha',
     fullName: 'A. Joseph Tshisevhe',
     biography: `A.J. Tshisevhe — Avharivhudzi Tshisevhe — hosts Reggae Sounds on Nzhelele FM and leads Cornerstone, the Vhembe band that put Tshivenda reggae on the national map. Nearly two decades in, he is still its engine and its loudest, most stubborn voice.
 
@@ -133,7 +133,7 @@ Cornerstone split in 2023 over the money problem every Tshivenda musician knows,
   },
   {
     id: 'mathoho',
-    radioName: 'Mathoho (Mukololo wa Tshiombo)',
+    radioName: 'Mukololo wa Tshiombo',
     fullName: 'Mathoho (Mukololo wa Tshiombo)',
     biography: biographyToBeConfirmed,
     programme: 'Nyandadza Lyambo',
