@@ -1,12 +1,19 @@
 import { ArrowUp } from 'lucide-react';
-import { navigationItems } from '../data/navigation';
 import { station } from '../data/station';
 import { ContactDetails } from './ContactDetails';
 
 export function Footer() {
+  const sitemap = [
+    { label: 'Listen', href: '/listen/' },
+    { label: 'Schedule', href: '/schedule/' },
+    { label: 'Programmes', href: '/programmes/' },
+    { label: 'Community', href: '/community/' },
+    { label: 'Contact', href: '/contact/' },
+  ];
+
   return (
     <footer id="footer" className="bg-forest text-white">
-      <div className="section-shell grid gap-10 py-12 md:grid-cols-[1fr_auto] md:items-center lg:grid-cols-[1fr_auto_auto]">
+      <div className="section-shell grid gap-8 py-12 md:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:items-start">
         <div>
           <a
             href="/"
@@ -15,6 +22,7 @@ export function Footer() {
           >
             <img
               src={station.logoPath}
+              srcSet={station.logoSrcSet}
               alt=""
               className="h-14 w-[6.5rem] shrink-0 object-contain"
             />
@@ -27,12 +35,12 @@ export function Footer() {
             {station.name} — {station.tagline}
           </p>
         </div>
-        <div className="md:col-span-2 lg:col-span-1">
-          <ContactDetails inverse />
+        <div>
+          <ContactDetails inverse compact />
         </div>
         <nav aria-label="Footer navigation">
-          <ul className="flex flex-wrap gap-x-5 gap-y-3 md:justify-end">
-            {navigationItems.map((item) => (
+          <ul className="flex flex-wrap gap-x-5 gap-y-3 lg:max-w-52">
+            {sitemap.map((item) => (
               <li key={item.href}>
                 <a className="footer-link" href={item.href}>
                   {item.label}
@@ -41,7 +49,7 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-        <div className="flex flex-col gap-3 border-t border-white/10 pt-5 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between md:col-span-2 lg:col-span-3">
+        <div className="flex flex-col gap-3 border-t border-white/10 pt-5 text-[13px] text-white/70 sm:flex-row sm:items-center sm:justify-between md:col-span-2 lg:col-span-3">
           <p>© {new Date().getFullYear()} {station.name}</p>
           <a
             className="inline-flex w-fit items-center gap-1 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-leaf-bright"

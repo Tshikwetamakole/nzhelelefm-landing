@@ -21,4 +21,6 @@ Vite builds from the domain root (`/`), and `public/CNAME` adds the custom domai
 
 The production build prerenders the homepage and station sections as standalone HTML pages. Presenter profiles use `/presenters/<presenter-id>/`, and programme profiles use `/programmes/<programme-id>/`. Each page gets its own title, description, canonical URL, and crawlable content; the build also writes `sitemap.xml` into `dist/`. Update `src/data/routes.ts` when adding public pages.
 
+The shared live player stays mounted while visitors navigate between internal routes. A service worker caches the homepage, listening and schedule shells plus same-origin assets for repeat visits and offline browsing; the live stream itself still requires an internet connection. The web manifest and station app icons support adding the site to a device home screen.
+
 The DNS records supplied for the domain currently point the apex and `www` to `102.208.231.65`; replace those website records with the GitHub Pages records above for this deployment. Leave the mail-related records, nameservers, and unrelated TXT records unchanged.

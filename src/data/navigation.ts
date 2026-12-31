@@ -14,3 +14,11 @@ export const navigationItems: NavigationItem[] = [
   { label: 'Advertise', href: '/advertise/' },
   { label: 'Contact', href: '/contact/' },
 ];
+
+export const primaryNavigationItems = navigationItems.filter(
+  (item) => item.href === '/listen/' || item.href === '/schedule/',
+);
+
+export const secondaryNavigationItems = navigationItems.filter(
+  (item) => !primaryNavigationItems.includes(item),
+);

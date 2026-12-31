@@ -4,19 +4,14 @@ import {
   LoaderCircle,
   Pause,
   Play,
-  Radio,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { zenoPlayerConfig } from '../config/zenoPlayer';
-import { station } from '../data/station';
+import { getScheduleStatus, type ScheduleStatus } from '../data/programmes';
 
-function isZenoHost(hostname: string) {
-  return hostname === 'zeno.fm' || hostname.endsWith('.zeno.fm');
-}
-
-function getStreamUrl(url: string) {
+function getStreamUrl(url: string): string | null {
   try {
     const source = new URL(url);
     if (
@@ -35,13 +30,13 @@ function getStreamUrl(url: string) {
   }
 }
 
-function getStationPageUrl(url: string) {
-  if (!url.trim()) return null;
-
+function getZenoPageUrl(url: string): string | null {
   try {
     const parsedUrl = new URL(url);
+    const isZenoHost =
+      parsedUrl.hostname === 'zeno.fm' || parsedUrl.hostname.endsWith('.zeno.fm');
     return parsedUrl.protocol === 'https:' &&
-      isZenoHost(parsedUrl.hostname) &&
+      isZenoHost &&
       !parsedUrl.username &&
       !parsedUrl.password
       ? parsedUrl.href
@@ -51,16 +46,48 @@ function getStationPageUrl(url: string) {
   }
 }
 
-export function LivePlayer() {
+export function ListenProviderLinks() {
+  const stationPageUrl = getZenoPageUrl(zenoPlayerConfig.stationPageUrl);
+  const providerAttributionUrl = getZenoPageUrl(zenoPlayerConfig.providerAttributionUrl);
+
+  return (
+    <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      {stationPageUrl ? (
+        <a
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg font-semibold text-leaf underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+          href={stationPageUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open the station on Zeno.FM
+          <ExternalLink size={16} aria-hidden="true" />
+        </a>
+      ) : (
+        <p className="py-3 text-muted">The official Zeno.FM station page link has not been configured yet.</p>
+      )}
+      {providerAttributionUrl && (
+        <a
+          className="inline-flex min-h-11 items-center rounded-lg text-muted underline underline-offset-4 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
+          href={providerAttributionUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          A Zeno.FM Station
+        </a>
+      )}
+    </div>
+  );
+}
+
+export function useLivePlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playbackState, setPlaybackState] = useState<'idle' | 'loading' | 'playing' | 'error'>(
     'idle',
   );
   const [volume, setVolume] = useState(80);
   const [isMuted, setIsMuted] = useState(false);
+  const [scheduleStatus, setScheduleStatus] = useState<ScheduleStatus | null>(null);
   const streamUrl = getStreamUrl(zenoPlayerConfig.streamUrl);
-  const stationPageUrl = getStationPageUrl(zenoPlayerConfig.stationPageUrl);
-  const providerAttributionUrl = getStationPageUrl(zenoPlayerConfig.providerAttributionUrl);
   const hasConfigurationError = streamUrl === null;
   const hasError = hasConfigurationError || playbackState === 'error';
   const isPlaying = playbackState === 'playing';
@@ -71,6 +98,16 @@ export function LivePlayer() {
     audioRef.current.volume = volume / 100;
     audioRef.current.muted = isMuted;
   }, [isMuted, volume]);
+
+  useEffect(() => {
+    function updateSchedule() {
+      setScheduleStatus(getScheduleStatus(new Date()));
+    }
+
+    updateSchedule();
+    const intervalId = window.setInterval(updateSchedule, 60_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
 
   async function togglePlayback() {
     const audio = audioRef.current;
@@ -99,148 +136,109 @@ export function LivePlayer() {
           ? 'Connecting to the stream…'
           : 'Ready to stream. Press play to start listening.';
 
+  return {
+    audioRef,
+    streamUrl,
+    isPlaying,
+    isLoading,
+    hasConfigurationError,
+    hasError,
+    statusMessage,
+    currentShowName: scheduleStatus?.current?.name ?? 'Nzhelele FM 103.0',
+    volume,
+    isMuted,
+    setVolume,
+    setIsMuted,
+    togglePlayback,
+    setPlaybackState,
+  };
+}
+
+type LivePlayerState = ReturnType<typeof useLivePlayer>;
+
+export function LivePlayer({ player }: { player: LivePlayerState }) {
   return (
-    <section id="listen" className="relative z-10 -mt-2 px-5 pb-8 sm:px-8" aria-labelledby="listen-title">
-      <div className="mx-auto grid max-w-7xl gap-7 rounded-[2rem] bg-white p-6 shadow-card sm:p-9 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:items-center">
-        <div>
-          <span className="mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-mist text-leaf">
-            <Radio size={28} aria-hidden="true" />
-          </span>
-          <p className="eyebrow">Listen to the station</p>
-          <h2 id="listen-title" className="mt-1 font-display text-2xl font-extrabold text-ink">
-            Listen live
-          </h2>
-          <p className="mt-2 max-w-xl text-sm leading-6 text-muted sm:text-base">
-            Listen to {station.name} online using the official Zeno.FM player.
-          </p>
-          <p className="mt-3 text-sm text-muted">Station frequency: {station.frequency}</p>
-        </div>
-
-        <div className="min-w-0">
-          <div className="rounded-2xl bg-forest p-5 text-white shadow-card sm:p-7">
-            {streamUrl && (
-              <audio
-                ref={audioRef}
-                src={streamUrl}
-                preload="none"
-                aria-hidden="true"
-                onPlay={() => setPlaybackState('loading')}
-                onPlaying={() => setPlaybackState('playing')}
-                onWaiting={() => setPlaybackState('loading')}
-                onPause={() =>
-                  setPlaybackState(audioRef.current?.error ? 'error' : 'idle')
-                }
-                onError={() => setPlaybackState('error')}
-              />
+    <aside className="player-dock" aria-label="Station audio player">
+        {player.streamUrl && (
+          <audio
+            ref={player.audioRef}
+            src={player.streamUrl}
+            controls
+            preload="none"
+            className="player-audio-fallback"
+            aria-label="Nzhelele FM live audio stream"
+            onPlay={() => player.setPlaybackState('loading')}
+            onPlaying={() => player.setPlaybackState('playing')}
+            onWaiting={() => player.setPlaybackState('loading')}
+            onPause={() =>
+              player.setPlaybackState(player.audioRef.current?.error ? 'error' : 'idle')
+            }
+            onError={() => player.setPlaybackState('error')}
+          />
+        )}
+        <div className="player-dock-inner">
+          <button
+            type="button"
+            className="player-button"
+            onClick={player.togglePlayback}
+            disabled={player.hasConfigurationError}
+            aria-label={player.isPlaying || player.isLoading ? 'Pause stream' : 'Play stream'}
+            aria-describedby="player-status"
+          >
+            {player.isLoading ? (
+              <LoaderCircle className="animate-spin motion-reduce:animate-none" size={20} aria-hidden="true" />
+            ) : player.isPlaying ? (
+              <Pause size={20} fill="currentColor" aria-hidden="true" />
+            ) : (
+              <Play size={20} fill="currentColor" aria-hidden="true" />
             )}
-            <div className="flex items-center justify-between gap-4">
-              <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-white/75">
-                <Radio size={16} aria-hidden="true" />
-                Online radio
-              </span>
-              <span className="rounded-full border border-white/20 px-3 py-1 text-xs font-semibold text-white/80">
-                {station.frequency}
-              </span>
-            </div>
-
-            <div className="mt-7 flex items-center gap-4">
-              <button
-                type="button"
-                className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-leaf-bright text-forest transition-colors hover:bg-white focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50"
-                onClick={togglePlayback}
-                disabled={hasConfigurationError}
-                aria-label={isPlaying || isLoading ? 'Pause stream' : 'Play stream'}
-                aria-describedby="stream-status"
-              >
-                {isLoading ? (
-                  <LoaderCircle className="animate-spin motion-reduce:animate-none" size={24} aria-hidden="true" />
-                ) : isPlaying ? (
-                  <Pause size={24} fill="currentColor" aria-hidden="true" />
-                ) : (
-                  <Play className="ml-1" size={24} fill="currentColor" aria-hidden="true" />
-                )}
-              </button>
-              <div className="min-w-0">
-                <p className="truncate font-display text-lg font-bold sm:text-xl">{station.name}</p>
-                <p
-                  id="stream-status"
-                  className={`mt-1 flex min-h-6 items-center gap-2 text-sm ${
-                    hasError ? 'font-semibold text-red-200' : 'text-white/70'
-                  }`}
-                  role="status"
-                  aria-live="polite"
-                >
-                  {hasError && <AlertCircle size={16} aria-hidden="true" />}
-                  {statusMessage}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-7 flex items-center gap-3 border-t border-white/15 pt-5">
-              <button
-                type="button"
-                className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-white"
-                onClick={() => setIsMuted((muted) => !muted)}
-                aria-label={isMuted ? 'Unmute stream' : 'Mute stream'}
-                aria-pressed={isMuted}
-                disabled={hasConfigurationError}
-              >
-                {isMuted ? (
-                  <VolumeX size={20} aria-hidden="true" />
-                ) : (
-                  <Volume2 size={20} aria-hidden="true" />
-                )}
-              </button>
-              <label className="flex min-w-0 flex-1 items-center gap-3 text-xs font-semibold text-white/75">
-                <span>Volume</span>
-                <input
-                  className="h-2 min-w-0 flex-1 cursor-pointer accent-leaf-bright"
-                  type="range"
-                  min="0"
-                  max="100"
-                  step="1"
-                  value={volume}
-                  onChange={(event) => {
-                    const nextVolume = Number(event.currentTarget.value);
-                    setVolume(nextVolume);
-                    setIsMuted(nextVolume === 0);
-                  }}
-                  aria-label="Stream volume"
-                  aria-valuetext={`${volume}%`}
-                  disabled={hasConfigurationError}
-                />
-              </label>
-            </div>
-          </div>
-
-          {stationPageUrl ? (
-            <a
-              className="mt-2 flex min-h-11 w-fit items-center gap-2 rounded-lg text-sm font-semibold text-leaf underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
-              href={stationPageUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+          </button>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold text-white">{player.currentShowName}</p>
+            <p
+              id="player-status"
+              className={`sr-only ${player.hasError ? 'text-red-200' : ''}`}
+              role="status"
+              aria-live="polite"
             >
-              Open the station on Zeno.FM
-              <ExternalLink size={16} aria-hidden="true" />
-            </a>
-          ) : (
-            <p className="mt-2 text-xs text-muted">
-              The official Zeno.FM station page link has not been configured yet.
+              {player.statusMessage}
             </p>
-          )}
-
-          {providerAttributionUrl && (
-            <a
-              className="mt-1 inline-flex min-h-11 items-center rounded-lg text-sm text-muted underline underline-offset-4 hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
-              href={providerAttributionUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              A Zeno.FM Station
-            </a>
-          )}
+            {player.hasError && (
+              <p className="truncate text-xs font-semibold text-red-200" aria-hidden="true">
+                <AlertCircle className="mr-1 inline" size={14} aria-hidden="true" />
+                {player.statusMessage}
+              </p>
+            )}
+          </div>
+          <button
+            type="button"
+            className="player-volume-button"
+            onClick={() => player.setIsMuted((muted) => !muted)}
+            aria-label={player.isMuted ? 'Unmute stream' : 'Mute stream'}
+            aria-pressed={player.isMuted}
+            disabled={player.hasConfigurationError}
+          >
+            {player.isMuted ? <VolumeX size={19} aria-hidden="true" /> : <Volume2 size={19} aria-hidden="true" />}
+          </button>
+          <label className="player-volume">
+            <span className="sr-only">Stream volume</span>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value={player.volume}
+              onChange={(event) => {
+                const nextVolume = Number(event.currentTarget.value);
+                player.setVolume(nextVolume);
+                player.setIsMuted(nextVolume === 0);
+              }}
+              aria-label="Stream volume"
+              aria-valuetext={`${player.volume}%`}
+              disabled={player.hasConfigurationError}
+            />
+          </label>
         </div>
-      </div>
-    </section>
+    </aside>
   );
 }

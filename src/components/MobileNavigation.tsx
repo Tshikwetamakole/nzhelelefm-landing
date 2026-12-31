@@ -1,4 +1,6 @@
+import { MessageCircle } from 'lucide-react';
 import { navigationItems } from '../data/navigation';
+import { getStudioWhatsappUrl } from '../data/station';
 
 interface MobileNavigationProps {
   isOpen: boolean;
@@ -25,6 +27,17 @@ export function MobileNavigation({ isOpen, onNavigate, onClose }: MobileNavigati
             </a>
           </li>
         ))}
+        <li>
+          <a
+            href={getStudioWhatsappUrl('Hello, I would like to contact the studio.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-leaf-bright hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-bright"
+          >
+            <MessageCircle size={17} aria-hidden="true" />
+            WhatsApp the studio
+          </a>
+        </li>
         <li>
           <button
             type="button"

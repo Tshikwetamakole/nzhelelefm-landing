@@ -1,8 +1,38 @@
-import { ArrowDown, ArrowRight, Radio } from 'lucide-react';
-import { station } from '../data/station';
+import { ArrowRight, Clock3, LoaderCircle, MessageCircle, Pause, Play, Radio } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { getScheduleStatus, type ScheduleStatus } from '../data/programmes';
+import { getStudioWhatsappUrl, station } from '../data/station';
 import { ButtonLink } from './ButtonLink';
 
-export function HeroSection() {
+function formatTimeRange(startTime: string, endTime: string): string {
+  return `${startTime} – ${endTime}`;
+}
+
+interface HeroSectionProps {
+  onTogglePlayback: () => void;
+  isPlaying: boolean;
+  isLoading: boolean;
+  hasConfigurationError: boolean;
+}
+
+export function HeroSection({
+  onTogglePlayback,
+  isPlaying,
+  isLoading,
+  hasConfigurationError,
+}: HeroSectionProps) {
+  const [scheduleStatus, setScheduleStatus] = useState<ScheduleStatus | null>(null);
+
+  useEffect(() => {
+    function updateSchedule() {
+      setScheduleStatus(getScheduleStatus(new Date()));
+    }
+
+    updateSchedule();
+    const intervalId = window.setInterval(updateSchedule, 60_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   return (
     <section id="top" className="relative overflow-hidden bg-forest text-white">
       <div className="hero-glow" aria-hidden="true" />
@@ -26,9 +56,79 @@ export function HeroSection() {
             </ButtonLink>
             <ButtonLink href="/schedule/" variant="secondary">
               Explore programmes
-              <ArrowDown size={17} aria-hidden="true" />
+              <ArrowRight size={17} aria-hidden="true" />
             </ButtonLink>
+            <a
+              href={getStudioWhatsappUrl('Hello, I would like to send a news tip.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button-secondary"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              WhatsApp the studio
+            </a>
           </div>
+          <section className="mt-8 rounded-2xl border border-white/15 bg-white/10 p-4 sm:p-5" aria-labelledby="on-air-title">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="min-w-0 flex-1">
+                <p className="eyebrow !text-leaf-bright">On the schedule now</p>
+                <h2 id="on-air-title" className="mt-2 font-display text-xl font-bold">
+                  {scheduleStatus
+                    ? scheduleStatus.current?.name ?? 'No programme is listed right now'
+                    : 'Checking the schedule…'}
+                </h2>
+                {scheduleStatus?.current && (
+                  <>
+                    <p className="mt-1 flex items-center gap-2 text-sm text-white/75">
+                      <Clock3 size={15} aria-hidden="true" />
+                      {formatTimeRange(scheduleStatus.current.startTime, scheduleStatus.current.endTime)}
+                    </p>
+                    {scheduleStatus.current.presenterNames.length > 0 && (
+                      <p className="mt-1 text-sm text-white/75">
+                        Presenter: {scheduleStatus.current.presenterNames.join(', ')}
+                      </p>
+                    )}
+                  </>
+                )}
+              </div>
+              <button
+                type="button"
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-leaf-bright text-forest transition-colors hover:bg-white focus-visible:outline-white"
+                onClick={onTogglePlayback}
+                disabled={hasConfigurationError}
+                aria-label={isPlaying || isLoading ? 'Pause live stream' : 'Play live stream'}
+              >
+                {isLoading ? (
+                  <LoaderCircle className="animate-spin motion-reduce:animate-none" size={21} aria-hidden="true" />
+                ) : isPlaying ? (
+                  <Pause size={21} fill="currentColor" aria-hidden="true" />
+                ) : (
+                  <Play size={21} fill="currentColor" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-white/15 pt-3">
+              <p className="text-sm text-white/80">
+                <span className="font-bold text-white">Next up: </span>
+                {scheduleStatus?.upcoming && scheduleStatus.upcomingDay
+                  ? `${scheduleStatus.upcoming.name} · ${
+                    scheduleStatus.upcomingIsToday ? 'Today' : scheduleStatus.upcomingDay
+                  } ${formatTimeRange(scheduleStatus.upcoming.startTime, scheduleStatus.upcoming.endTime)}`
+                  : scheduleStatus
+                    ? 'No upcoming programme is listed.'
+                    : 'Schedule details are loading.'}
+              </p>
+              <a
+                href={getStudioWhatsappUrl('Hello, I would like to request a song.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-semibold text-leaf-bright underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf-bright"
+              >
+                <MessageCircle size={16} aria-hidden="true" />
+                Request a song
+              </a>
+            </div>
+          </section>
           <p className="mt-8 text-sm font-medium text-white/55">{station.tagline}</p>
         </div>
 
@@ -37,9 +137,13 @@ export function HeroSection() {
           <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white p-3 shadow-2xl shadow-black/30 sm:p-4">
             <img
               src={station.heroImagePath}
+              srcSet={station.heroImageSrcSet}
+              sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1279px) 42vw, 560px"
               alt="Nzhelele FM studio with its broadcast console and headphones"
               width="1366"
               height="768"
+              loading="lazy"
+              decoding="async"
               className="aspect-[16/10] w-full rounded-2xl object-cover"
             />
           </div>

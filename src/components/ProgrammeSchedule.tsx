@@ -2,8 +2,8 @@ import { CalendarDays, ChevronDown, Clock3, Radio } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import {
   getProgrammesForDay,
+  getProgrammeProgress,
   getScheduleStatus,
-  scheduledProgrammes,
   stationTimeZone,
   weekDays,
   type ScheduledProgramme,
@@ -15,9 +15,28 @@ function formatTimeRange(startTime: string, endTime: string): string {
   return `${startTime} – ${endTime}`;
 }
 
-function ProgrammeDetails({ programme }: { programme: ScheduledProgramme }) {
+function ProgrammeDetails({
+  programme,
+  isCurrent,
+  isUpcoming,
+  progress,
+}: {
+  programme: ScheduledProgramme;
+  isCurrent: boolean;
+  isUpcoming: boolean;
+  progress: number;
+}) {
+  const confirmedDescription =
+    programme.description && !programme.description.toLowerCase().includes('to be confirmed');
+  const details = [
+    { label: 'Presenter', value: programme.presenterNames.join(', ') },
+    { label: 'Category', value: programme.category },
+    { label: 'Genre', value: programme.genre },
+    { label: 'Broadcast days', value: programme.broadcastDays.join(', ') },
+  ].filter(({ value }) => value && !value.toLowerCase().includes('to be confirmed'));
+
   return (
-    <details className="group rounded-2xl border border-forest/10 bg-white">
+    <details className={`group rounded-2xl border bg-white ${isCurrent ? 'border-leaf ring-2 ring-leaf/20' : 'border-forest/10'}`}>
       <summary className="flex min-h-24 cursor-pointer list-none items-center gap-4 rounded-2xl p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf sm:p-5 [&::-webkit-details-marker]:hidden">
         <span
           className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl bg-mist text-leaf"
@@ -33,10 +52,41 @@ function ProgrammeDetails({ programme }: { programme: ScheduledProgramme }) {
           <span className="block font-display text-base font-bold leading-snug text-ink">
             {programme.name}
           </span>
+          {(isCurrent || isUpcoming) && (
+            <span
+              className={`mt-1 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide ${
+                isCurrent ? 'text-leaf' : 'text-muted'
+              }`}
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${isCurrent ? 'bg-leaf' : 'bg-muted'}`}
+                aria-hidden="true"
+              />
+              {isCurrent ? 'Scheduled now' : 'Next up'}
+            </span>
+          )}
           <span className="mt-1 flex items-center gap-1.5 text-sm font-semibold tabular-nums text-leaf">
             <Clock3 size={15} aria-hidden="true" />
             {formatTimeRange(programme.startTime, programme.endTime)}
           </span>
+          {isCurrent && (
+            <span className="mt-2 block max-w-xs">
+              <span className="flex items-center justify-between text-xs font-semibold text-muted">
+                <span>Scheduled now</span>
+                <span>{progress}%</span>
+              </span>
+              <span
+                className="mt-1 block h-2 overflow-hidden rounded-full bg-mist"
+                role="progressbar"
+                aria-label={`${programme.name} progress`}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={progress}
+              >
+                <span className="block h-full rounded-full bg-leaf transition-[width]" style={{ width: `${progress}%` }} />
+              </span>
+            </span>
+          )}
         </span>
         <ChevronDown
           className="shrink-0 text-muted transition-transform group-open:rotate-180"
@@ -45,29 +95,19 @@ function ProgrammeDetails({ programme }: { programme: ScheduledProgramme }) {
         />
       </summary>
       <div className="border-t border-forest/10 px-4 pb-5 pt-4 sm:px-5">
-        <p className="text-sm leading-6 text-muted">{programme.description}</p>
-        <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
-          <div>
-            <dt className="font-semibold text-ink">Presenter</dt>
-            <dd className="mt-1 text-muted">
-              {programme.presenterNames.length > 0
-                ? programme.presenterNames.join(', ')
-                : 'Presenter details to be confirmed.'}
-            </dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-ink">Category</dt>
-            <dd className="mt-1 text-muted">{programme.category}</dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-ink">Genre</dt>
-            <dd className="mt-1 text-muted">{programme.genre}</dd>
-          </div>
-          <div>
-            <dt className="font-semibold text-ink">Broadcast days</dt>
-            <dd className="mt-1 text-muted">{programme.broadcastDays.join(', ')}</dd>
-          </div>
-        </dl>
+        {confirmedDescription && (
+          <p className="text-sm leading-6 text-muted">{programme.description}</p>
+        )}
+        {details.length > 0 && (
+          <dl className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
+            {details.map(({ label, value }) => (
+              <div key={label}>
+                <dt className="font-semibold text-ink">{label}</dt>
+                <dd className="mt-1 text-muted">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         {programme.socialMediaLink && (
           <a
             className="mt-4 inline-flex min-h-11 items-center rounded-lg font-semibold text-leaf underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf"
@@ -84,10 +124,14 @@ function ProgrammeDetails({ programme }: { programme: ScheduledProgramme }) {
 }
 
 export function ProgrammeSchedule() {
-  const [view, setView] = useState<'week' | 'day'>('week');
   const [selectedDay, setSelectedDay] = useState<WeekDay>('Monday');
+  const [hasSelectedDay, setHasSelectedDay] = useState(false);
   const [now, setNow] = useState<Date | null>(null);
   const scheduleStatus = now ? getScheduleStatus(now) : null;
+  const today = now
+    ? new Intl.DateTimeFormat('en-US', { timeZone: stationTimeZone, weekday: 'long' })
+      .format(now) as WeekDay
+    : null;
 
   useEffect(() => {
     function updateClock() {
@@ -97,7 +141,7 @@ export function ProgrammeSchedule() {
         weekday: 'long',
       }).format(currentTime);
       setNow(currentTime);
-      if (weekDays.includes(weekday as WeekDay)) {
+      if (!hasSelectedDay && weekDays.includes(weekday as WeekDay)) {
         setSelectedDay(weekday as WeekDay);
       }
     }
@@ -105,7 +149,7 @@ export function ProgrammeSchedule() {
     updateClock();
     const intervalId = window.setInterval(updateClock, 60_000);
     return () => window.clearInterval(intervalId);
-  }, []);
+  }, [hasSelectedDay]);
 
   return (
     <section
@@ -117,7 +161,7 @@ export function ProgrammeSchedule() {
         <SectionHeading
           eyebrow="On air"
           title="Weekly programme schedule"
-          description="A balanced mix of information, education, entertainment and community-oriented content. Browse the listed programmes by week or choose a day to see its timetable."
+          description="Choose a day to browse its listed programmes in broadcast-time order. Presenter and programme details appear when confirmed."
           id="schedule-title"
         />
 
@@ -169,94 +213,78 @@ export function ProgrammeSchedule() {
         </div>
 
         <div className="mt-9 flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex rounded-xl border border-forest/10 bg-white p-1" aria-label="Schedule view">
-            <button
-              type="button"
-              className={`min-h-11 rounded-lg px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf ${
-                view === 'week' ? 'bg-forest text-white' : 'text-muted hover:bg-mist'
-              }`}
-              aria-pressed={view === 'week'}
-              onClick={() => setView('week')}
-            >
-              Weekly
-            </button>
-            <button
-              type="button"
-              className={`min-h-11 rounded-lg px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf ${
-                view === 'day' ? 'bg-forest text-white' : 'text-muted hover:bg-mist'
-              }`}
-              aria-pressed={view === 'day'}
-              onClick={() => setView('day')}
-            >
-              Daily
-            </button>
-          </div>
+          <h3 className="font-display text-lg font-bold text-ink">Browse by day</h3>
           <p className="flex items-center gap-2 text-sm text-muted">
             <CalendarDays size={17} aria-hidden="true" />
             Africa/Johannesburg (SAST)
           </p>
         </div>
 
-        {view === 'day' && (
-          <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Filter schedule by day">
-            {weekDays.map((day) => (
-              <button
-                key={day}
-                type="button"
-                className={`min-h-11 rounded-xl border px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf ${
-                  selectedDay === day
-                    ? 'border-forest bg-forest text-white'
-                    : 'border-forest/15 bg-white text-ink hover:bg-mist'
-                }`}
-                aria-pressed={selectedDay === day}
-                onClick={() => setSelectedDay(day)}
-              >
-                {day}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="mt-5 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Filter schedule by day">
+          {weekDays.map((day) => (
+            <button
+              key={day}
+              type="button"
+              className={`min-h-11 shrink-0 rounded-xl border px-4 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-leaf ${
+                selectedDay === day
+                  ? 'border-forest bg-forest text-white'
+                  : 'border-forest/15 bg-white text-ink hover:bg-mist'
+              }`}
+              aria-pressed={selectedDay === day}
+              aria-label={today === day ? `${day}, today` : day}
+              onClick={() => {
+                setSelectedDay(day);
+                setHasSelectedDay(true);
+              }}
+            >
+              {day}
+              {today === day && (
+                <span className="ml-1 text-xs font-normal opacity-80">Today</span>
+              )}
+            </button>
+          ))}
+        </div>
 
         <p className="mt-5 text-sm leading-6 text-muted">
           Only the listed broadcast times are shown. Unlisted times have not been filled in.
         </p>
 
-        {view === 'week' ? (
-          <section className="mt-5" aria-labelledby="schedule-full-week">
-            <h3 id="schedule-full-week" className="sr-only">All listed programmes this week</h3>
+        <section
+          className="mt-5"
+          aria-labelledby={`schedule-${selectedDay.toLowerCase()}`}
+        >
+          <h3
+            className="mb-4 flex items-center gap-2 font-display text-lg font-bold text-ink"
+            id={`schedule-${selectedDay.toLowerCase()}`}
+          >
+            <CalendarDays size={19} className="text-leaf" aria-hidden="true" />
+            {selectedDay}
+          </h3>
+          {getProgrammesForDay(selectedDay).length > 0 ? (
             <div className="grid items-start gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {scheduledProgrammes.map((programme) => (
-                <ProgrammeDetails key={programme.id} programme={programme} />
-              ))}
+              {getProgrammesForDay(selectedDay).map((programme) => {
+                const isCurrent = scheduleStatus?.current?.id === programme.id;
+                const isUpcoming =
+                  selectedDay === today &&
+                  scheduleStatus?.upcomingIsToday === true &&
+                  scheduleStatus.upcoming?.id === programme.id;
+                return (
+                  <ProgrammeDetails
+                    key={programme.id}
+                    programme={programme}
+                    isCurrent={isCurrent}
+                    isUpcoming={isUpcoming}
+                    progress={isCurrent && now ? getProgrammeProgress(programme, now) : 0}
+                  />
+                );
+              })}
             </div>
-          </section>
-        ) : (
-          <div className="mt-5 grid items-start gap-5 md:grid-cols-2 xl:grid-cols-3">
-            <section
-              className="rounded-3xl border border-forest/10 bg-white/70 p-4 sm:p-5"
-              aria-labelledby={`schedule-${selectedDay.toLowerCase()}`}
-            >
-              <h3
-                className="mb-4 flex items-center gap-2 font-display text-lg font-bold text-ink"
-                id={`schedule-${selectedDay.toLowerCase()}`}
-              >
-                <CalendarDays size={19} className="text-leaf" aria-hidden="true" />
-                {selectedDay}
-              </h3>
-              {getProgrammesForDay(selectedDay).length > 0 ? (
-                <div className="space-y-3">
-                  {getProgrammesForDay(selectedDay).map((programme) => (
-                    <ProgrammeDetails key={programme.id} programme={programme} />
-                  ))}
-                </div>
-              ) : (
-                <p className="rounded-2xl bg-mist p-4 text-sm leading-6 text-muted">
-                  No programmes are listed for this day.
-                </p>
-              )}
-            </section>
-          </div>
-        )}
+          ) : (
+            <p className="rounded-2xl bg-white p-4 text-sm leading-6 text-muted">
+              No programmes are listed for this day.
+            </p>
+          )}
+        </section>
 
         <p className="sr-only" aria-live="polite">
           {scheduleStatus?.current

@@ -259,7 +259,31 @@ function timeToMinutes(time: string): number {
   return hours * 60 + minutes;
 }
 
-interface ScheduleStatus {
+export function getProgrammeProgress(
+  programme: ScheduledProgramme,
+  now: Date,
+): number {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: stationTimeZone,
+    weekday: 'long',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(now);
+  const values = Object.fromEntries(parts.map(({ type, value }) => [type, value]));
+  const today = values.weekday as WeekDay;
+  if (!programme.broadcastDays.includes(today)) return 0;
+
+  const currentMinutes = Number(values.hour) * 60 + Number(values.minute);
+  const start = timeToMinutes(programme.startTime);
+  const parsedEnd = timeToMinutes(programme.endTime);
+  const end = parsedEnd === 0 ? 24 * 60 : parsedEnd;
+  if (currentMinutes < start || currentMinutes >= end) return 0;
+
+  return Math.round(((currentMinutes - start) / (end - start)) * 100);
+}
+
+export interface ScheduleStatus {
   current: ScheduledProgramme | null;
   upcoming: ScheduledProgramme | null;
   upcomingDay: WeekDay | null;

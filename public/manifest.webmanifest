@@ -1,0 +1,22 @@
+{
+  "name": "Nzhelele FM 103.0 Community Radio",
+  "short_name": "Nzhelele FM",
+  "description": "Listen to Nzhelele FM 103.0 Community Radio and browse its programme schedule.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f1",
+  "theme_color": "#122018",
+  "icons": [
+    {
+      "src": "/images/favicon/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/favicon/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
